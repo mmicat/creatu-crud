@@ -14,7 +14,7 @@ function App() {
         <ul>
           <li><Link to="/">Home</Link></li>
           <li><Link to="/gallery">Gallery</Link></li>
-          <li><Link to="/create">Create a Creatu!</Link></li>
+          <li><Link to="/create">Hatchery</Link></li>
         </ul>
       </nav>
 
