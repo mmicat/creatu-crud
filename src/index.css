@@ -33,6 +33,7 @@ body {
 h1, h2, h3 {
   font-weight: 800;
   letter-spacing: -0.5px;
+  margin-bottom: 24px;
 }
 
 /* Beautiful Inputs and Buttons */
@@ -73,49 +74,6 @@ button:hover, input[type="submit"]:hover {
   box-shadow: 0 5px 15px rgba(0, 240, 255, 0.3);
 }
 
-.fancy-btn-wrapper {
-  display: inline-flex;
-  justify-content: center;
-  align-items: center;
-  background: linear-gradient(to bottom, rgba(214, 211, 209, 0.4), transparent);
-  padding: 4px;
-  border-radius: 16px;
-  width: 100%;
-  margin-top: 10px;
-}
-
-.fancy-btn {
-  display: block;
-  padding: 4px;
-  border-radius: 12px;
-  background: linear-gradient(to bottom, #ffffff, rgba(231, 229, 228, 0.4));
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.5);
-  border: none;
-  cursor: pointer;
-  transition: transform 0.1s ease, box-shadow 0.1s ease;
-  width: 100%;
-}
-
-.fancy-btn:active {
-  box-shadow: 0 0px 1px rgba(0, 0, 0, 0.5);
-  transform: scale(0.995);
-}
-
-.fancy-btn-inner {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  background: linear-gradient(to bottom, rgba(231, 229, 228, 0.4), rgba(255, 255, 255, 0.8));
-  border-radius: 8px;
-  padding: 8px 16px;
-}
-
-.fancy-btn-text {
-  font-weight: 600;
-  color: #1c1917; /* Dark text to contrast the white glass */
-  font-size: 1.1rem;
-}
 
 /* --- Gallery & Cards --- */
 .gallery-grid {

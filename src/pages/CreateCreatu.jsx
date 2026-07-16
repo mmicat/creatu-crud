@@ -3,11 +3,26 @@ import { supabase } from '../client';
 import { useNavigate } from 'react-router-dom';
 
 export default function CreateCreatu() {
+    const speciesByPlanet = {
+        'Relcore': ['Berrok', 'Chimby', 'Draymic', 'Gondra', 'Jaaku', 'Leverene', 'Malal', 'Paor', 'Relcore Iubui', 'Vaspi', 'Viarindi', 'Vogar', 'Zenirix'],
+        'Scria': ['Cetari', 'Drindian', 'Easero', 'Intes', 'Kayoki', 'Meragon', 'Mirabilis', 'Scria Iubui', 'Uilus', 'Valabex', 'Zaphao'],
+        'Reiflem': ['Ardur', 'Aukira', 'Ebilia', 'Feiron', 'Iluvu', 'Kurrabi', 'Meiko', 'Myotis', 'Otachie', 'Reiflem Iubui', 'Roditore', 'Veram'],
+        'Atquati': ['Ahea', 'Atquati Iubui', 'Divuin', 'Draqua', 'Goiba', 'Guilbyss', 'Murren', 'Narwi', 'Quelis', 'Sirleon', 'Skaldyr', 'Tesuri'],
+        'Uldavi': ['Cyancu', 'Galta', 'Ivik', 'RSTU001', 'RSTU002', 'RSTU003', 'Uldavi Iubui'],
+        'Other': ['Aerix', 'Cyid', 'Drachid', 'Eleodon', 'Ezahni', 'Haberisar', 'Iubui', 'Jahra', 'Kioka', 'Liyure', 'Mahina', 'Noctis', 'Omni', 'Saruka', 'Shaefu', 'Wyrae']
+    };
+
     // 1. Setup state variables for our form fields
     const [name, setName] = useState('');
     const [age, setAge] = useState('');
-    const [species, setSpecies] = useState('');
-    const [planet, setPlanet] = useState('Earth'); // Default planet
+    const [planet, setPlanet] = useState('Relcore'); // Default planet
+    const [species, setSpecies] = useState(speciesByPlanet['Relcore'][0]); // Default species
+
+    const handlePlanetChange = (e) => {
+        const newPlanet = e.target.value;
+        setPlanet(newPlanet);
+        setSpecies(speciesByPlanet[newPlanet][0]); // Auto-select first species of new planet
+    };
     
     // 2. We use navigate to redirect the user after they submit
     const navigate = useNavigate();
@@ -32,6 +47,7 @@ export default function CreateCreatu() {
 
     return (
         <div style={{ maxWidth: '500px', margin: '0 auto', textAlign: 'left' }}>
+            <img src="/art_hatchery.png" alt="Creatu Hatchery Banner" style={{ width: '100%', borderRadius: '16px', marginBottom: '20px' }} />
             <h1>Hatch a new Creatu!</h1>
             
             <form onSubmit={createCreatu}>
@@ -53,31 +69,21 @@ export default function CreateCreatu() {
                     required
                 />
 
-                <label>Species:</label>
-                <input 
-                    type="text" 
-                    value={species} 
-                    onChange={(e) => setSpecies(e.target.value)} 
-                    placeholder="e.g. Aukira"
-                    required
-                />
-
                 <label>Origin Planet:</label>
-                <select value={planet} onChange={(e) => setPlanet(e.target.value)}>
-                    <option value="Relcore">Relcore</option>
-                    <option value="Reiflem">Reiflem</option>
-                    <option value="Scria">Scria</option>
-                    <option value="Atquati">Atquati</option>
-                    <option value="Uldavi">Uldavi</option>
+                <select value={planet} onChange={handlePlanetChange}>
+                    {Object.keys(speciesByPlanet).map((p) => (
+                        <option key={p} value={p}>{p}</option>
+                    ))}
                 </select>
 
-                <div className="fancy-btn-wrapper">
-                    <button type="submit" className="fancy-btn group">
-                        <div className="fancy-btn-inner">
-                            <span className="fancy-btn-text">Hatch Creatu</span>
-                        </div>
-                    </button>
-                </div>
+                <label>Species:</label>
+                <select value={species} onChange={(e) => setSpecies(e.target.value)}>
+                    {(speciesByPlanet[planet] || speciesByPlanet['Other']).map((s) => (
+                        <option key={s} value={s}>{s}</option>
+                    ))}
+                </select>
+
+                <button type="submit">Hatch Creatu</button>
 
             </form>
         </div>

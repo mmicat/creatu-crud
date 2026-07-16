@@ -6,10 +6,29 @@ export default function EditCreatu() {
     const { id } = useParams();
     const navigate = useNavigate();
 
+    const speciesByPlanet = {
+        'Relcore': ['Berrok', 'Chimby', 'Draymic', 'Gondra', 'Jaaku', 'Leverene', 'Malal', 'Paor', 'Relcore Iubui', 'Vaspi', 'Viarindi', 'Vogar', 'Zenirix'],
+        'Scria': ['Cetari', 'Drindian', 'Easero', 'Intes', 'Kayoki', 'Meragon', 'Mirabilis', 'Scria Iubui', 'Uilus', 'Valabex', 'Zaphao'],
+        'Reiflem': ['Ardur', 'Aukira', 'Ebilia', 'Feiron', 'Iluvu', 'Kurrabi', 'Meiko', 'Myotis', 'Otachie', 'Reiflem Iubui', 'Roditore', 'Veram'],
+        'Atquati': ['Ahea', 'Atquati Iubui', 'Divuin', 'Draqua', 'Goiba', 'Guilbyss', 'Murren', 'Narwi', 'Quelis', 'Sirleon', 'Skaldyr', 'Tesuri'],
+        'Uldavi': ['Cyancu', 'Galta', 'Ivik', 'RSTU001', 'RSTU002', 'RSTU003', 'Uldavi Iubui'],
+        'Other': ['Aerix', 'Cyid', 'Drachid', 'Eleodon', 'Ezahni', 'Haberisar', 'Iubui', 'Jahra', 'Kioka', 'Liyure', 'Mahina', 'Noctis', 'Omni', 'Saruka', 'Shaefu', 'Wyrae']
+    };
+
     const [name, setName] = useState('');
     const [age, setAge] = useState('');
-    const [species, setSpecies] = useState('');
-    const [planet, setPlanet] = useState('Earth');
+    const [planet, setPlanet] = useState('Relcore');
+    const [species, setSpecies] = useState(speciesByPlanet['Relcore'][0]);
+
+    const handlePlanetChange = (e) => {
+        const newPlanet = e.target.value;
+        setPlanet(newPlanet);
+        
+        // Auto-update species to the first valid one if the current species is not on the new planet
+        if (!speciesByPlanet[newPlanet]?.includes(species)) {
+            setSpecies((speciesByPlanet[newPlanet] || speciesByPlanet['Other'])[0]);
+        }
+    };
 
     // 1. Fetch the data to PRE-FILL the form
     useEffect(() => {
@@ -77,25 +96,21 @@ export default function EditCreatu() {
                 <label>Age:</label>
                 <input type="number" value={age} onChange={(e) => setAge(e.target.value)} required />
 
-                <label>Species:</label>
-                <input type="text" value={species} onChange={(e) => setSpecies(e.target.value)} required />
-
                 <label>Origin Planet:</label>
-                <select value={planet} onChange={(e) => setPlanet(e.target.value)}>
-                    <option value="Relcore">Relcore</option>
-                    <option value="Reiflem">Reiflem</option>
-                    <option value="Scria">Scria</option>
-                    <option value="Atquati">Atquati</option>
-                    <option value="Uldavi">Uldavi</option>
+                <select value={planet} onChange={handlePlanetChange}>
+                    {Object.keys(speciesByPlanet).map((p) => (
+                        <option key={p} value={p}>{p}</option>
+                    ))}
                 </select>
 
-                <div className="fancy-btn-wrapper" style={{ marginTop: '20px' }}>
-                    <button type="submit" className="fancy-btn group">
-                        <div className="fancy-btn-inner">
-                            <span className="fancy-btn-text">Save Changes</span>
-                        </div>
-                    </button>
-                </div>
+                <label>Species:</label>
+                <select value={species} onChange={(e) => setSpecies(e.target.value)}>
+                    {speciesByPlanet[planet]?.map((s) => (
+                        <option key={s} value={s}>{s}</option>
+                    ))}
+                </select>
+
+                <button type="submit" style={{ marginTop: '20px', width: '100%' }}>Save Changes</button>
             </form>
 
             <button onClick={deleteCreatu} style={{ background: 'var(--danger)', color: 'white', marginTop: '20px', width: '100%' }}>
